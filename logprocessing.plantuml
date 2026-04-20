@@ -1,0 +1,50 @@
+@startuml
+
+package "Atlas" {
+
+ 
+        component [Atlas] as A       
+        A <-- [LogPorter] : API calls
+
+
+
+        node "Tracking File" {
+                .latest <.. [LogPorter] : ts of last batch
+                .failed <.. [LogPorter] : ts range of any failed batches
+        }
+
+        note top of "Tracking File"
+                There will be .tracking
+                for each log type [mongod,audit,activity]
+        end note
+
+
+        note right of LogPorter
+                Extracts metadata from log entries
+                and puts in 'metadata' stanza of processed log
+                Original entry stored in 'raw' stanza
+        end note
+
+        note left of LogPorter
+                Check tracking filefor
+                timestamps of what to pull
+        end note
+
+        A -u[hidden]->"Tracking File"
+}
+
+
+package "Azure" {
+        component [Azure Event Hub]
+
+        [Azure Event Hub] ....> [Log Analytics Workspace] : stream \n 'metadata'
+
+        [Azure Event Hub] ....> [Blob Storage] : stream \n 'raw' 
+
+        [Azure Event Hub] ....> [Google Chronicle] : stream \n TBD 
+
+}
+
+[LogPorter] ---> [Azure Event Hub] : Sends batches of processed logs \n Waits for ACK
+
+@enduml

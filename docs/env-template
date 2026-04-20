@@ -1,0 +1,21 @@
+# Replace empty strings with values; save as .env
+
+export ATLAS_PROJECT_ID=""
+export ATLAS_PUB_KEY=""
+export ATLAS_PRIV_KEY=""
+
+export AZURE_TENANT_ID=""
+export AZURE_CLIENT_ID=""
+export AZURE_CLIENT_SECRET=""
+
+export EVENT_HUB_FQ_NS=""
+
+export EVENT_HUB_NAME=""
+
+export ORG_KEY_MAP_PATH=""
+
+
+export PG_USER=""
+export PG_PASSWORD=""
+export PG_HOST=""
+export PG_DATABASE=""

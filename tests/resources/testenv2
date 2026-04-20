@@ -1,0 +1,12 @@
+export ATLAS_URI="http://fakeatlas.com/api/atlas/v2"
+export ATLAS_PROJECT_ID="bogusProject"
+export ATLAS_PUB_KEY="bogus"
+export ATLAS_PRIV_KEY="secret"
+
+export AZURE_TENANT_ID="fakeTenant"
+export AZURE_AD_CLIENT_ID="fakeClient"
+export AZURE_AD_SECRET_VALUE="topSecret"
+export AZURE_TOKEN_URI="http://fakemsft.com"
+export AZURE_DCR_INGESTION_URI="http://fakemsft2.com"
+export AZURE_DCR_IMMUTABLE_ID="fakeDcrId"
+export AZURE_LOG_ANALYTICS_WS_TABLE_NAME="fakeTable"

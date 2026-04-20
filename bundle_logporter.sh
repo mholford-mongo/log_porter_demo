@@ -1,0 +1,1 @@
+tar czf wf-mongo-logporter.tar.gz -T lp_files.txt

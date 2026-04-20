@@ -1,0 +1,27 @@
+[tool.poetry]
+name = "wellsfargo24"
+version = "0.1.0"
+description = ""
+authors = ["Matt Holford <matt.holford@mongodb.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.9"
+requests = "^2.31.0"
+python-dotenv = "^1.0.1"
+azure-eventhub = "*"
+isodate = "^0.6.1"
+azure-identity = "*"
+pandas = "^2.2.1"
+pymongo = "^4.6.1"
+psycopg2-binary = "*"
+pony = "*"
+schedule = "*"
+
+[tool.poetry.dev-dependencies]
+coverage = "^7.4.4"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+

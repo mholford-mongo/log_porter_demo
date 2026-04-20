@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: log-porter
+spec:
+  selector:
+    matchLabels:
+      app: log-porter
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: log-porter
+    spec:
+      containers:
+        - name: logporter
+          image: wfacr.azurecr.io/logporter:latest
+          command:
+            - python
+            - ../log_porter/scheduler.py
